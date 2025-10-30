@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Producción</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #003366;
+}
+h2 {
+    color: #004080;
+}
+.resultado {
+    background-color: white;
+    border-radius: 5px;
+    padding: 15px;
+    max-width: 700px;
+    margin: 20px auto;
+    box-shadow: 0px 0px 5px rgba(0,0,0,0.2);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+th {
+    background-color: #e6f0ff;
+}
+.bajo {
+    color: red;
+    font-weight: bold;
+}
+.aceptable {
+    color: orange;
+    font-weight: bold;
+}
+.excelente {
+    color: green;
+    font-weight: bold;
+}
+strong {
+    color: #003366;
+}
+</style>
+</head>
+<body>
+<h1>Control de Producción</h1>
+<script>
+a = prompt('Ingrese el nombre del operario:');
+totalPiezas=0; 
+totalCosto=0;
+dia=1; 
+registro='';
+do { 
+componente =prompt('Ingrese el componente del dia ' + dia + ':'+"\n\nComponente A \nComponente B \nComponente C");
+switch(componente){ 
+    case 'a':
+        valor=5000;
+        nombrecom="Componente A";
+    break;
+    case 'b':
+        valor=7000;
+        nombrecom="Componente B";
+    break;
+    case 'c':
+        valor=10000;
+        nombrecom="Componente C";
+    break;
+    default:
+        valor=0;
+        nombrecom="Componente desconocido"
+    break; }
+produccion=parseInt(prompt('Ingrese la producción del día '+dia+' para el componente '+componente+':')); 
+costoDia=produccion*valor;
+if(produccion<50){
+    rendimientoDia='<span class="bajo">Bajo</span>'; 
+    } else if(produccion<=100){ 
+        rendimientoDia='<span class="aceptable">Aceptable</span>';
+    }else{ 
+        rendimientoDia='<span class="excelente">Excelente</span>';
+    }
+totalPiezas+=produccion
+totalCosto+=costoDia;
+registro+='<tr><td>' +dia+ '</td><td>' +nombrecom+ '</td><td>' +produccion+ '</td><td>$' +costoDia+ '</td><td>' +rendimientoDia+ '</td></tr>';
+dia++; 
+continuar=prompt('¿Desea registrar otro día? (si/no)'); 
+}while (continuar=='si');
+if(totalPiezas<50){
+    rendimientoTotal='<span class="bajo">Bajo rendimiento</span>';
+}else if(totalPiezas<=100){
+    rendimientoTotal='<span class="aceptable">Rendimiento aceptable</span>';
+}else{
+    rendimientoTotal='<span class="excelente">Rendimiento excelente</span>';
+}
+document.write('<div class="resultado">');
+document.write('<h2>Resultados</h2>'); 
+document.write('<p><strong>Operario:</strong> ' +a+ '</p>'); 
+document.write('<h3>Registro de producción diaria</h3>'); 
+document.write('<table><tr><th>Día</th><th>Componente</th><th>Piezas producidas</th><th>Costo del día</th><th>Rendimiento del día</th></tr>' +registro+ '</table>'); 
+document.write('<p><strong>Total de piezas producidas:</strong> ' +totalPiezas+ '</p>'); 
+document.write('<p><strong>Costo total:</strong> $' +totalCosto+ '</p>'); 
+document.write('<p><strong>Rendimiento total:</strong> ' +rendimientoTotal+ '</p>'); 
+document.write('</div>'); 
+</script>
+</body>
+</html>
